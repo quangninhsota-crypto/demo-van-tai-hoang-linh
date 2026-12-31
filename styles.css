@@ -2292,38 +2292,47 @@ button { cursor: pointer; }
     background: var(--white);
   }
 
-  /* Standalone Search Band & Comfortable Mobile Slider */
+  /* Standalone Search Band & Explicit-Height Mobile Slider (fixes height:100% inside auto parent) */
   .search-band {
     padding: 0 0 36px;
     background: var(--white);
   }
 
   .hero {
-    height: auto;
+    height: clamp(460px, 66svh, 540px);
     min-height: 460px;
-    max-height: none;
+    max-height: 560px;
+  }
+
+  .hero-slides {
+    height: 100%;
+  }
+
+  .hero-scrim {
+    background: linear-gradient(
+      180deg,
+      rgba(138, 16, 21, 0.52) 0%,
+      rgba(148, 18, 24, 0.72) 56%,
+      rgba(116, 12, 16, 0.86) 100%
+    );
   }
 
   .hero-inner {
-    padding: 28px 16px 86px;
+    padding: 16px 16px 76px;
   }
 
-  .slide-badge {
-    font-size: 0.8125rem;
-    padding: 5px 12px;
-    margin-bottom: 12px;
-  }
-
-  .hero-title { font-size: 1.55rem; line-height: 1.24; margin-bottom: 8px; }
+  .hero-title { font-size: 1.55rem; line-height: 1.24; margin-bottom: 10px; }
   .hero-tagline { font-size: 0.95rem; line-height: 1.5; margin-bottom: 18px; }
   .hero-cta { min-height: 48px; padding: 0 22px; }
 
   .hero-slider-controls {
     bottom: 34px;
+    padding-inline: 16px;
   }
   .dot-name { display: none; }
-  .slider-dot { padding: 0 12px; min-height: 38px; }
-  .slider-arrows { display: none; }
+  .slider-dots { gap: 8px; }
+  .slider-dot { padding: 0 14px; min-height: 40px; }
+  .slider-arrow { width: 40px; height: 40px; font-size: 1.35rem; }
   .hero-curve { height: 22px; }
 
   .ticket-search { border-radius: 20px; }
